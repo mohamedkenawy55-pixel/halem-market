@@ -22,7 +22,7 @@ jobs:
       - name: Join and check the site
         run: |
           cat site.zip.0* > "$RUNNER_TEMP/site.zip"
-          echo "eb8abaeeab583bbf85596457721e8ba3214149a3f19072894e7df29b8f1fcd8a  $RUNNER_TEMP/site.zip" | sha256sum -c
+          echo "b3eb38a66724fa3b304161fe61fdc30237a30e076403beb10ce17c4fc41d9295  $RUNNER_TEMP/site.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/site.zip" -d _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
