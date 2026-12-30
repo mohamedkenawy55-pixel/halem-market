@@ -1,0 +1,32 @@
+# Joins the uploaded parts, checks them, and publishes the site on GitHub Pages
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and check the site
+        run: |
+          cat site.zip.0* > "$RUNNER_TEMP/site.zip"
+          echo "eb8abaeeab583bbf85596457721e8ba3214149a3f19072894e7df29b8f1fcd8a  $RUNNER_TEMP/site.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/site.zip" -d _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
